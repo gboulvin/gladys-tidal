@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - First version of the Tidal integration: a TIDAL music player in Gladys with library browsing (playlists, favorite albums and tracks), search, queue and playback controls.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather example, scenes and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-tidal/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-tidal/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-tidal/releases/tag/v1.1.0
