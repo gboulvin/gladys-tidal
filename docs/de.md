@@ -1,6 +1,6 @@
 # Tidal
 
-Tidal-Integration für Gladys Assistant.
+Durchsuchen Sie Ihre TIDAL-Bibliothek und spielen Sie sie in Gladys ab.
 
 ## Installation
 
@@ -10,12 +10,24 @@ Tidal-Integration für Gladys Assistant.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+1. Erstellen Sie im [TIDAL-Entwicklerportal](https://developer.tidal.com) eine Anwendung und kopieren Sie Client-ID und Client-Secret.
+2. Öffnen Sie den Tab **Konfiguration** der Integration, tragen Sie **Client-ID**, **Client-Secret** und Ihren **Ländercode** ein (zwei Buchstaben, der Katalog hängt davon ab) und speichern Sie.
+3. Klicken Sie neben **TIDAL-Konto** auf **Verbinden**: TIDAL öffnet sich, geben Sie den Zugriff frei und kehren Sie zurück. Der Status wechselt auf verbunden.
+
+Zwei Schaltflächen helfen: **TIDAL-Verbindung testen** und **TIDAL-Konto trennen**. Die Tokens liegen nur im privaten Datenvolumen der Integration.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Der Player **Tidal** erscheint unter den gefundenen Geräten. Fügen Sie ihn hinzu und öffnen Sie sein Musikpanel: Durchsuchen Sie **Meine Playlists**, **Lieblingsalben** und **Lieblingstitel**, suchen Sie im Katalog, spielen Sie ab, reihen Sie Titel ein („als Nächstes“ / „zur Warteschlange“) und springen Sie weiter.
+
+**Grenzen:** TIDAL bietet keine öffentliche API, um Audio auf einen Lautsprecher zu streamen, und der Container hat keinen Audioausgang. Der Player verwaltet die Warteschlange und die Wiedergabeuhr (der nächste Titel startet, wenn der aktuelle endet) und zeigt sie in Gladys an, erzeugt aber selbst keinen Ton.
+
+## Szenen und Dashboards
+
+- **Auslöser:** _Titel gestartet_ (Variablen: Titel, Künstler, Album) und _Warteschlange beendet_.
+- **Aktionen:** _TIDAL-Suche abspielen_ (Ausgaben: Ergebnis gefunden, gespielter Titel), _Player pausieren_, _Wiedergabe fortsetzen_, _Nächster Titel_, _Stoppen und Warteschlange leeren_.
+- **Widget:** _Tidal läuft gerade_ zeigt den aktuellen Titel, den Playerstatus, die Kontoverbindung, die Warteschlange sowie Tasten für Pause/Fortsetzen und Weiter.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-tidal/issues).
+Eine Frage oder ein Problem? Fragen Sie im [Gladys-Community-Forum](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-tidal/issues).

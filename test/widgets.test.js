@@ -1,77 +1,51 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateWidgetContent } from '@gladysassistant/integration-sdk';
-import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
-import { buildDiscoveredDevices } from '../src/devices/index.js';
-import { simulateLanSession } from '../src/devices/plug.js';
-import { DEMO_STATUS_WIDGET, WIDGETS, refreshWidgets } from '../src/widgets.js';
-import { normalizeConfig } from '../src/config.js';
+import { NOW_PLAYING_WIDGET, WIDGETS, refreshWidgets } from '../src/widgets.js';
+import { ACTIONS } from '../src/account.js';
+import { config, setup } from './helpers.js';
 
-const gladys = createFakeGladys();
-const config = normalizeConfig();
-const demoStatus = WIDGETS[DEMO_STATUS_WIDGET];
+const widget = WIDGETS[NOW_PLAYING_WIDGET];
+const get = (ctx) => widget.get(ctx.gladys, { settings: {}, language: 'en', ...ctx });
 
-// What the SDK passes to onWidgetGet, plus the config index.js adds.
-const getContent = (cfg = config) =>
-  demoStatus.get(gladys, { settings: {}, language: 'en', units: 'metric', config: cfg });
-
-test('the demo_status content is rendered exactly as sent', async () => {
-  // [] = nothing the core would drop, truncate or trim to the content budget.
-  assert.deepEqual(validateWidgetContent(await getContent()), []);
+test('the content is valid idle and while playing', async () => {
+  const ctx = await setup();
+  assert.deepEqual(validateWidgetContent(await get(ctx)), []);
+  await ctx.player.play({ id: 'p-1', type: 'playlist' });
+  const content = await get(ctx);
+  assert.deepEqual(validateWidgetContent(content), []);
+  assert.equal(content.components[0].text, 'One');
 });
 
-test('the degraded plug connection content is valid too', async () => {
-  simulateLanSession(false);
-  try {
-    const content = await getContent();
-    assert.deepEqual(validateWidgetContent(content), []);
-    const status = content.components.find((component) => component.type === 'status');
-    assert.ok(
-      status.items.some((item) => item.color === 'warning'),
-      'degraded shows a warning',
-    );
-  } finally {
-    simulateLanSession(true);
-  }
-});
-
-test('the live tiles reference features the integration publishes', async () => {
-  const featureIds = new Set(
-    buildDiscoveredDevices(gladys, config).flatMap((device) =>
-      device.features.map((feature) => feature.external_id),
-    ),
-  );
-  const liveTiles = (await getContent()).components.filter((c) => c.device_feature);
-  assert.ok(liveTiles.length > 0, 'the template demonstrates a device-bound tile');
-  for (const tile of liveTiles) {
-    assert.ok(featureIds.has(tile.device_feature), `unknown feature ${tile.device_feature}`);
-  }
-});
-
-test('every button action of the content is handled and answers a short toast', async () => {
-  const buttons = (await getContent()).components.filter((c) => c.type === 'button' && c.action);
-  assert.ok(buttons.length > 0, 'the template demonstrates a widget action');
+test('buttons carry actions the widget handles', async () => {
+  const ctx = await setup();
+  await ctx.player.play({ id: 'p-1', type: 'playlist' });
+  const buttons = (await get(ctx)).components.filter((c) => c.type === 'button');
   for (const { action } of buttons) {
-    const message = await demoStatus.action(gladys, {
-      actionKey: action.key,
-      params: action.params ?? {},
-      settings: {},
-      config,
-    });
-    assert.ok(message.en, 'the toast carries at least the mandatory `en` text');
-    assert.ok(message.en.length <= 200, 'toasts are capped at 200 characters');
+    const toast = await widget.action(ctx.gladys, { actionKey: action.key, ...ctx });
+    assert.ok(toast.en.length <= 200);
   }
+  await assert.rejects(widget.action(ctx.gladys, { actionKey: 'nope', ...ctx }), /Unknown/);
 });
 
-test('an unknown widget action fails, so the user sees the error', async () => {
-  await assert.rejects(
-    demoStatus.action(gladys, { actionKey: 'unknown', params: {}, settings: {}, config }),
-    /Unknown widget action/,
-  );
+test('an unlinked account shows in red', async () => {
+  const ctx = await setup();
+  await ctx.client.unlink();
+  const status = (await get(ctx)).components.find((c) => c.type === 'status');
+  assert.equal(status.items[1].color, 'danger');
 });
 
-test('refreshWidgets nudges every widget', () => {
-  const fresh = createFakeGladys();
-  refreshWidgets(fresh);
-  assert.deepEqual(fresh.fake.widgetRefreshes, Object.keys(WIDGETS));
+test('refreshWidgets nudges every widget', async () => {
+  const { gladys } = await setup();
+  refreshWidgets(gladys);
+  assert.deepEqual(gladys.fake.widgetRefreshes, Object.keys(WIDGETS));
+});
+
+test('manifest actions: connection test and unlink', async () => {
+  const ctx = await setup();
+  const ok = await ACTIONS.test_connection({ ...ctx, config });
+  assert.match(ok.en, /works/);
+  const done = await ACTIONS.unlink_account({ ...ctx, config });
+  assert.match(done.en, /unlinked/);
+  assert.match((await ACTIONS.test_connection({ ...ctx, config })).en, /not linked/);
 });

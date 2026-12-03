@@ -1,21 +1,33 @@
 # Tidal
 
-Intégration Tidal pour Gladys Assistant.
+Parcourez votre bibliothèque TIDAL et lancez-la depuis Gladys.
 
 ## Installation
 
 1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
 2. Cherchez **Tidal** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+3. Attendez le démarrage du conteneur : l'intégration apparaît dans la liste.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+1. Créez une application sur le [portail développeur TIDAL](https://developer.tidal.com) et copiez son identifiant client et son secret client.
+2. Ouvrez l'onglet **Configuration** de l'intégration, renseignez **Identifiant client**, **Secret client** et votre **Code pays** (deux lettres, le catalogue en dépend), puis enregistrez.
+3. Cliquez sur **Connecter** à côté de **Compte TIDAL** : TIDAL s'ouvre, autorisez l'accès puis revenez. L'état passe à connecté.
+
+Deux boutons aident : **Tester la connexion TIDAL** et **Délier le compte TIDAL**. Les jetons sont stockés uniquement dans le volume de données privé de l'intégration.
 
 ## Utilisation
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Le lecteur **Tidal** apparaît dans les appareils découverts. Ajoutez-le, puis ouvrez son panneau musique : parcourez **Mes playlists**, **Albums favoris** et **Titres favoris**, cherchez dans le catalogue, lancez, mettez en file (« lire ensuite » / « ajouter à la file ») et passez les titres.
+
+**Limites :** TIDAL ne propose pas d'API publique pour diffuser le son sur une enceinte, et le conteneur n'a pas de sortie audio. Le lecteur gère la file et l'horloge de lecture (le titre suivant démarre à la fin du précédent) et les affiche dans Gladys, mais ne produit pas de son lui-même.
+
+## Scènes et tableaux de bord
+
+- **Déclencheurs :** _Titre démarré_ (variables : titre, artiste, album) et _File terminée_.
+- **Actions :** _Lancer une recherche TIDAL_ (sorties : résultat trouvé, titre lancé), _Mettre le lecteur en pause_, _Reprendre la lecture_, _Titre suivant_, _Arrêter et vider la file_.
+- **Widget :** _Tidal en cours_ affiche le titre en cours, l'état du lecteur, le lien du compte, la taille de la file et les boutons pause/reprise et suivant.
 
 ## Aide
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-tidal/issues).
+Une question ou un problème ? Demandez sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-tidal/issues).

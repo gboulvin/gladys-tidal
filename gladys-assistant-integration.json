@@ -3,177 +3,413 @@
   "type": "device",
   "name": "Tidal",
   "description": {
-    "en": "Bibliothèque et lancement sur enceintes",
-    "fr": "Intégration Tidal pour Gladys Assistant.",
-    "de": "Tidal-Integration für Gladys Assistant.",
-    "es": "Integración de Tidal para Gladys Assistant."
+    "en": "Browse your TIDAL library and play it from Gladys",
+    "fr": "Parcourez votre bibliothèque TIDAL et lancez-la depuis Gladys",
+    "de": "Durchsuchen Sie Ihre TIDAL-Bibliothek und spielen Sie sie in Gladys",
+    "es": "Explore tu biblioteca TIDAL y reprodúcela desde Gladys"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-tidal:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.5.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-tidal/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create an application on the TIDAL developer portal, enter its client ID and secret, save, then use Connect to link your account.",
+        "fr": "Créez une application sur le portail développeur TIDAL, saisissez son identifiant et son secret, enregistrez, puis utilisez Connecter pour lier votre compte.",
+        "de": "Erstellen Sie eine Anwendung im TIDAL-Entwicklerportal, tragen Sie Client-ID und Secret ein, speichern Sie und verbinden Sie dann Ihr Konto.",
+        "es": "Cree una aplicación en el portal de desarrolladores de TIDAL, introduzca su ID y secreto, guarde y use Conectar para vincular su cuenta."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://developer.tidal.com",
+          "label": {
+            "en": "TIDAL developer portal",
+            "fr": "Portail développeur TIDAL",
+            "de": "TIDAL-Entwicklerportal",
+            "es": "Portal de desarrolladores TIDAL"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "client_id",
+      "type": "string",
+      "label": {
+        "en": "Client ID",
+        "fr": "Identifiant client",
+        "de": "Client-ID",
+        "es": "ID de cliente"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "Client ID of your TIDAL application",
+        "fr": "Identifiant client de votre application TIDAL",
+        "de": "Client-ID Ihrer TIDAL-Anwendung",
+        "es": "ID de cliente de su aplicación TIDAL"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "client_secret",
+      "type": "secret",
+      "label": {
+        "en": "Client secret",
+        "fr": "Secret client",
+        "de": "Client-Secret",
+        "es": "Secreto de cliente"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "country_code",
+      "type": "string",
+      "label": {
+        "en": "Country code",
+        "fr": "Code pays",
+        "de": "Ländercode",
+        "es": "Código de país"
+      },
+      "description": {
+        "en": "Two-letter country of your TIDAL subscription (the catalog depends on it).",
+        "fr": "Pays de votre abonnement TIDAL sur deux lettres (le catalogue en dépend).",
+        "de": "Zweistelliges Land Ihres TIDAL-Abonnements (der Katalog hängt davon ab).",
+        "es": "País de su suscripción TIDAL en dos letras (el catálogo depende de él)."
+      },
+      "placeholder": {
+        "en": "e.g. FR",
+        "fr": "ex. FR",
+        "de": "z. B. DE",
+        "es": "p. ej. ES"
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": "US"
     },
     {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "key": "tidal_account",
+      "type": "account_link",
+      "label": {
+        "en": "TIDAL account",
+        "fr": "Compte TIDAL",
+        "de": "TIDAL-Konto",
+        "es": "Cuenta TIDAL"
       },
-      "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "description": {
+        "en": "Opens TIDAL to approve the access, then comes back by itself.",
+        "fr": "Ouvre TIDAL pour autoriser l'accès, puis revient automatiquement.",
+        "de": "Öffnet TIDAL zur Freigabe des Zugriffs und kehrt automatisch zurück.",
+        "es": "Abre TIDAL para autorizar el acceso y vuelve automáticamente."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the TIDAL connection",
+        "fr": "Tester la connexion TIDAL",
+        "de": "TIDAL-Verbindung testen",
+        "es": "Probar la conexión con TIDAL"
+      },
       "timeout_seconds": 30
     },
     {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "unlink_account",
+      "label": {
+        "en": "Unlink the TIDAL account",
+        "fr": "Délier le compte TIDAL",
+        "de": "TIDAL-Konto trennen",
+        "es": "Desvincular la cuenta TIDAL"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "track_started",
+      "label": {
+        "en": "Track started",
+        "fr": "Titre démarré",
+        "de": "Titel gestartet",
+        "es": "Pista iniciada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The Tidal player starts a new track.",
+        "fr": "Le lecteur Tidal démarre un nouveau titre.",
+        "de": "Der Tidal-Player startet einen neuen Titel.",
+        "es": "El reproductor Tidal inicia una nueva pista."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Player",
+            "fr": "Lecteur",
+            "de": "Player",
+            "es": "Reproductor"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "title",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Title",
+            "fr": "Titre",
+            "de": "Titel",
+            "es": "Título"
+          }
+        },
+        {
+          "key": "artist",
+          "type": "string",
+          "label": {
+            "en": "Artist",
+            "fr": "Artiste",
+            "de": "Künstler",
+            "es": "Artista"
+          }
+        },
+        {
+          "key": "album",
+          "type": "string",
+          "label": {
+            "en": "Album",
+            "fr": "Album",
+            "de": "Album",
+            "es": "Álbum"
+          }
+        }
+      ]
+    },
+    {
+      "key": "queue_finished",
+      "label": {
+        "en": "Queue finished",
+        "fr": "File terminée",
+        "de": "Warteschlange beendet",
+        "es": "Cola terminada"
+      },
+      "description": {
+        "en": "The last track of the queue has ended.",
+        "fr": "Le dernier titre de la file est terminé.",
+        "de": "Der letzte Titel der Warteschlange ist beendet.",
+        "es": "La última pista de la cola ha terminado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Player",
+            "fr": "Lecteur",
+            "de": "Player",
+            "es": "Reproductor"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "play_search",
+      "label": {
+        "en": "Play a TIDAL search",
+        "fr": "Lancer une recherche TIDAL",
+        "de": "TIDAL-Suche abspielen",
+        "es": "Reproducir una búsqueda de TIDAL"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Search TIDAL and play the first result.",
+        "fr": "Cherche sur TIDAL et lance le premier résultat.",
+        "de": "Sucht bei TIDAL und spielt das erste Ergebnis.",
+        "es": "Busca en TIDAL y reproduce el primer resultado."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "key": "query",
+          "type": "string",
+          "label": {
+            "en": "Search",
+            "fr": "Recherche",
+            "de": "Suche",
+            "es": "Búsqueda"
+          },
+          "placeholder": {
+            "en": "e.g. Jazz morning",
+            "fr": "ex. Jazz du matin",
+            "de": "z. B. Jazz am Morgen",
+            "es": "p. ej. Jazz matinal"
+          },
           "required": true
+        },
+        {
+          "key": "type",
+          "type": "select",
+          "label": {
+            "en": "Type",
+            "fr": "Type",
+            "de": "Typ",
+            "es": "Tipo"
+          },
+          "required": false,
+          "default": "playlist",
+          "options": [
+            {
+              "value": "playlist",
+              "label": {
+                "en": "Playlist",
+                "fr": "Playlist",
+                "de": "Playlist",
+                "es": "Lista"
+              }
+            },
+            {
+              "value": "album",
+              "label": {
+                "en": "Album",
+                "fr": "Album",
+                "de": "Album",
+                "es": "Álbum"
+              }
+            },
+            {
+              "value": "track",
+              "label": {
+                "en": "Track",
+                "fr": "Titre",
+                "de": "Titel",
+                "es": "Canción"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "found",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Result found",
+            "fr": "Résultat trouvé",
+            "de": "Ergebnis gefunden",
+            "es": "Resultado encontrado"
+          }
+        },
+        {
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Title played",
+            "fr": "Titre lancé",
+            "de": "Gespielter Titel",
+            "es": "Título reproducido"
+          }
         }
       ]
+    },
+    {
+      "key": "pause_playback",
+      "label": {
+        "en": "Pause the player",
+        "fr": "Mettre le lecteur en pause",
+        "de": "Player pausieren",
+        "es": "Pausar el reproductor"
+      },
+      "description": {
+        "en": "Pauses the Tidal player.",
+        "fr": "Met le lecteur Tidal en pause.",
+        "de": "Pausiert den Tidal-Player.",
+        "es": "Pausa el reproductor Tidal."
+      },
+      "timeout_seconds": 10
+    },
+    {
+      "key": "resume_playback",
+      "label": {
+        "en": "Resume playback",
+        "fr": "Reprendre la lecture",
+        "de": "Wiedergabe fortsetzen",
+        "es": "Reanudar la reproducción"
+      },
+      "description": {
+        "en": "Resumes a paused Tidal player.",
+        "fr": "Reprend la lecture du lecteur Tidal.",
+        "de": "Setzt den pausierten Tidal-Player fort.",
+        "es": "Reanuda el reproductor Tidal en pausa."
+      },
+      "timeout_seconds": 10
+    },
+    {
+      "key": "next_track",
+      "label": {
+        "en": "Next track",
+        "fr": "Titre suivant",
+        "de": "Nächster Titel",
+        "es": "Pista siguiente"
+      },
+      "description": {
+        "en": "Skips to the next track of the queue.",
+        "fr": "Passe au titre suivant de la file.",
+        "de": "Springt zum nächsten Titel der Warteschlange.",
+        "es": "Pasa a la siguiente pista de la cola."
+      },
+      "timeout_seconds": 10
+    },
+    {
+      "key": "stop_playback",
+      "label": {
+        "en": "Stop and clear the queue",
+        "fr": "Arrêter et vider la file",
+        "de": "Stoppen und Warteschlange leeren",
+        "es": "Detener y vaciar la cola"
+      },
+      "description": {
+        "en": "Stops the player and empties its queue.",
+        "fr": "Arrête le lecteur et vide sa file.",
+        "de": "Stoppt den Player und leert die Warteschlange.",
+        "es": "Detiene el reproductor y vacía la cola."
+      },
+      "timeout_seconds": 10
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "now_playing",
+      "label": {
+        "en": "Tidal now playing",
+        "fr": "Tidal en cours",
+        "de": "Tidal läuft gerade",
+        "es": "Tidal en reproducción"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Current track, account status, queue size and playback controls.",
+        "fr": "Titre en cours, état du compte, taille de la file et commandes.",
+        "de": "Aktueller Titel, Kontostatus, Warteschlange und Steuerung.",
+        "es": "Pista actual, estado de la cuenta, cola y controles."
+      },
+      "icon": "music",
+      "action_timeout_seconds": 10
     }
-  ]
+  ],
+  "music": {
+    "browse": true,
+    "search": true,
+    "queue": true,
+    "append": true
+  }
 }

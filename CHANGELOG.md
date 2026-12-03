@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Tidal integration, created from the Gladys JavaScript template.
+- First version of the Tidal integration: a TIDAL music player in Gladys with library browsing (playlists, favorite albums and tracks), search, queue and playback controls.
+- Account linking through the TIDAL device authorization (`account_link`), tokens kept in `/data`.
+- Scene triggers (track started, queue finished), scene actions (play a search, pause, resume, next, stop) and the "now playing" dashboard widget.
+- Manifest texts, documentation and cover in English, French, German and Spanish.
+
+### Changed
+
+- Upgraded `@gladysassistant/integration-sdk` to the latest version (0.16.1).
+
+### Removed
+
+- The template's demo devices, weather example, scenes and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-tidal/commits/main
