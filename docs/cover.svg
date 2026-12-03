@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#000000"/>
+  <g fill="#00FFFF" transform="translate(400 190)">
+    <g id="d"><rect x="-40" y="-40" width="80" height="80" transform="rotate(45)"/></g>
+    <use href="#d" x="-85"/>
+    <use href="#d" x="85"/>
+    <use href="#d" y="85"/>
+  </g>
+  <text x="400" y="420" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="96" font-weight="700" fill="#FFFFFF" letter-spacing="8">TIDAL</text>
+  <text x="400" y="480" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#00FFFF">Library &amp; playback for Gladys</text>
+</svg>

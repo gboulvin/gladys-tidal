@@ -1,21 +1,33 @@
 # Tidal
 
-Integración de Tidal para Gladys Assistant.
+Explore su biblioteca TIDAL y reprodúzcala desde Gladys.
 
 ## Instalación
 
 1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
 2. Busque **Tidal** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+3. Espere a que arranque el contenedor: la integración aparece en la lista.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+1. Cree una aplicación en el [portal de desarrolladores de TIDAL](https://developer.tidal.com) y copie su ID y su secreto de cliente.
+2. Abra la pestaña **Configuración** de la integración, rellene **ID de cliente**, **Secreto de cliente** y su **Código de país** (dos letras, el catálogo depende de él) y guarde.
+3. Haga clic en **Conectar** junto a **Cuenta TIDAL**: se abre TIDAL, autorice el acceso y vuelva. El estado pasa a conectado.
+
+Dos botones ayudan: **Probar la conexión con TIDAL** y **Desvincular la cuenta TIDAL**. Los tokens se guardan solo en el volumen de datos privado de la integración.
 
 ## Uso
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+El reproductor **Tidal** aparece entre los dispositivos descubiertos. Añádalo y abra su panel de música: explore **Mis listas**, **Álbumes favoritos** y **Canciones favoritas**, busque en el catálogo, reproduzca, ponga en cola («reproducir a continuación» / «añadir a la cola») y salte pistas.
+
+**Límites:** TIDAL no ofrece una API pública para enviar audio a un altavoz y el contenedor no tiene salida de sonido. El reproductor gestiona la cola y el reloj de reproducción (la siguiente pista empieza al terminar la actual) y los muestra en Gladys, pero no produce sonido por sí mismo.
+
+## Escenas y paneles
+
+- **Disparadores:** _Pista iniciada_ (variables: título, artista, álbum) y _Cola terminada_.
+- **Acciones:** _Reproducir una búsqueda de TIDAL_ (salidas: resultado encontrado, título reproducido), _Pausar el reproductor_, _Reanudar la reproducción_, _Pista siguiente_, _Detener y vaciar la cola_.
+- **Widget:** _Tidal en reproducción_ muestra la pista actual, el estado del reproductor, el vínculo de la cuenta, la cola y los botones de pausa/reanudar y siguiente.
 
 ## Ayuda
 
-¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-tidal/issues).
+¿Una pregunta o un problema? Pregunte en el [foro de la comunidad de Gladys](https://community.gladysassistant.com) o abra una incidencia en el [repositorio de GitHub](https://github.com/gboulvin/gladys-tidal/issues).
