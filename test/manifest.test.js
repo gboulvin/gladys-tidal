@@ -38,6 +38,7 @@ const SCENE_TRIGGER_KEYS = [TRACK_STARTED_TRIGGER, QUEUE_FINISHED_TRIGGER];
 // `gladys_version` minimum is lower: these tests catch it before a release.
 const CAPABILITY_FIELDS = ['scene_triggers', 'scene_actions', 'widgets'];
 const CAPABILITY_MIN_GLADYS_VERSION = [5, 1, 0];
+const MUSIC_MIN_GLADYS_VERSION = [5, 3, 0];
 const CATEGORIES_MIN_GLADYS_VERSION = [4, 86, 0];
 
 const keysOf = (list) => (list ?? []).map((entry) => entry.key);
@@ -88,6 +89,13 @@ test('declaring scene triggers, scene actions or widgets requires Gladys >= 5.1.
     isAtLeast(minGladysVersion(), CAPABILITY_MIN_GLADYS_VERSION),
     `${declared.join(', ')} requires gladys_version >= 5.1.0, got "${manifest.gladys_version}"`,
   );
+});
+
+test('the minimum Gladys version is the first one with music players (5.3.0)', () => {
+  // `music` is the most recent capability used. An exact match: a higher
+  // minimum hides the integration from the instances able to run it.
+  assert.ok(manifest.music, 'the integration declares the music capability');
+  assert.deepEqual(minGladysVersion(), MUSIC_MIN_GLADYS_VERSION);
 });
 
 test('every scene_actions key has an onSceneAction handler, and vice versa', () => {

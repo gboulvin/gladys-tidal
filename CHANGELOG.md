@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Fixed
+
+- Minimum Gladys version lowered from 5.5.0, which does not exist yet, to 5.3.0, the first release with music players: the integration can now be installed.
+
 ## [1.1.0] - 2026-12-03
 
 ### Added
