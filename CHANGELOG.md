@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-21
+
 ### Fixed
 
 - Minimum Gladys version lowered from 5.5.0, which does not exist yet, to 5.3.0, the first release with music players: the integration can now be installed.
@@ -31,5 +33,6 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather example, scenes and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-tidal/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-tidal/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/gboulvin/gladys-tidal/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/gboulvin/gladys-tidal/releases/tag/v1.1.0
