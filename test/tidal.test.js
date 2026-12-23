@@ -8,6 +8,8 @@ import { TidalAuthError, TidalClient, imageUrl, toMediaItem } from '../src/tidal
 import { browse, search } from '../src/catalog.js';
 import { config, fakeFetch, setup } from './helpers.js';
 
+const json200 = (body) => ({ status: 200, ok: true, json: async () => body });
+
 test('the device authorization returns an https URL and stores the tokens in the data volume', async () => {
   const { client, dir } = await setup();
   assert.equal(await client.isLinked(), true);
@@ -44,6 +46,34 @@ test('an expired token is refreshed before the call', async () => {
   const last = fetchImpl.calls.at(-1);
   assert.match(last.url, /countryCode=US/);
   assert.equal(last.init.headers.authorization, 'Bearer at');
+});
+
+test('every TIDAL request carries a deadline', async () => {
+  const { client, fetchImpl } = await setup();
+  client.tokens.expires_at = 0;
+  await client.userPlaylists(config, { offset: 0, limit: 5 });
+  assert.ok(fetchImpl.calls.length >= 2);
+  for (const { url, init } of fetchImpl.calls) assert.ok(init.signal instanceof AbortSignal, url);
+});
+
+test('a token answer cut by the deadline is a timeout, not an empty answer', async () => {
+  let cut = false;
+  const { client } = await setup({
+    '/v1/oauth2/token': async () =>
+      cut
+        ? {
+            status: 200,
+            json: async () => {
+              throw Object.assign(new Error('aborted'), { name: 'TimeoutError' });
+            },
+          }
+        : json200({ access_token: 'at', refresh_token: 'rt', expires_in: 3600 }),
+  });
+  cut = true;
+  client.tokens.expires_at = 0;
+  await assert.rejects(client.userPlaylists(config, { offset: 0, limit: 5 }), {
+    name: 'TimeoutError',
+  });
 });
 
 test('a call without a linked account fails with an auth error', async () => {

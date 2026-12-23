@@ -17,6 +17,9 @@ const DEVICE_GRANT = 'urn:ietf:params:oauth:grant-type:device_code';
 const SCOPE = 'r_usr w_usr';
 // Refresh a little before the real expiry, so a call never races it.
 const EXPIRY_MARGIN_MS = 60_000;
+// `fetch` alone waits up to 5 minutes for a silent server: every request gives
+// up after this deadline instead.
+export const REQUEST_TIMEOUT_MS = 15_000;
 
 export const TOKEN_FILE = process.env.TIDAL_TOKEN_FILE ?? '/data/tidal-tokens.json';
 
@@ -105,8 +108,15 @@ export class TidalClient {
         authorization: basicAuth(config),
       },
       body: new URLSearchParams(params).toString(),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
-    return { status: response.status, body: await response.json().catch(() => ({})) };
+    // An unreadable body is an empty answer, but a body cut by the deadline is
+    // a timeout.
+    const body = await response.json().catch((err) => {
+      if (err?.name === 'TimeoutError') throw err;
+      return {};
+    });
+    return { status: response.status, body };
   }
 
   /** Start the device authorization: the user opens `url` and approves. */
@@ -195,6 +205,7 @@ export class TidalClient {
     const params = new URLSearchParams({ countryCode: config.country_code, ...query });
     const response = await this.fetch(`${API_URL}${path}?${params}`, {
       headers: { authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (response.status === 401) throw new TidalAuthError('TIDAL rejected the token');
     if (!response.ok) throw new Error(`TIDAL API error (HTTP ${response.status}) on ${path}`);
