@@ -10,8 +10,14 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Changed
+
+- The TIDAL account is now linked through the TIDAL sign-in page (OAuth2 authorization code with PKCE): TIDAL reserves the device login used so far to its own applications, so "Connect" always failed with an application of the TIDAL developer portal. Add the redirect URI Gladys shows under the Connect button to your TIDAL application, then click Connect again.
+- The library, search and playlists are read from the TIDAL API v2 (openapi.tidal.com), the API TIDAL opens to third-party applications; the former API refused their tokens.
+
 ### Fixed
 
+- A failed TIDAL sign-in is now written in the integration logs with the reason TIDAL gives, instead of failing silently.
 - A TIDAL server that never answers no longer blocks the integration for up to five minutes: every request now gives up after 15 seconds.
 
 ## [1.2.0] - 2026-12-21

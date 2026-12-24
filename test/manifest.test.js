@@ -234,6 +234,6 @@ test('the integration is cloud only, so no local preference is read', () => {
   assert.deepEqual(manifest.transports, ['cloud']);
 });
 
-test('the account is linked through an account_link field', () => {
-  assert.ok(manifest.config_schema.some((f) => f.type === 'account_link'));
+test('the account is linked through an oauth2 field', () => {
+  assert.ok(manifest.config_schema.some((f) => f.type === 'oauth2'));
 });

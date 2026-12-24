@@ -25,10 +25,10 @@
         "es": "Primeros pasos"
       },
       "description": {
-        "en": "Create an application on the TIDAL developer portal, enter its client ID and secret, save, then use Connect to link your account.",
-        "fr": "Créez une application sur le portail développeur TIDAL, saisissez son identifiant et son secret, enregistrez, puis utilisez Connecter pour lier votre compte.",
-        "de": "Erstellen Sie eine Anwendung im TIDAL-Entwicklerportal, tragen Sie Client-ID und Secret ein, speichern Sie und verbinden Sie dann Ihr Konto.",
-        "es": "Cree una aplicación en el portal de desarrolladores de TIDAL, introduzca su ID y secreto, guarde y use Conectar para vincular su cuenta."
+        "en": "Create an application on the TIDAL developer portal, add the redirect URI shown under the Connect button, enter its client ID and secret, save, then use Connect.",
+        "fr": "Créez une application sur le portail développeur TIDAL, ajoutez-y l’adresse de redirection affichée sous Connecter, saisissez identifiant et secret, enregistrez, puis Connecter.",
+        "de": "Erstellen Sie eine App im TIDAL-Entwicklerportal, fügen Sie die unter Verbinden angezeigte Redirect-URI hinzu, tragen Sie Client-ID und Secret ein, speichern Sie, dann Verbinden.",
+        "es": "Cree una aplicación en el portal de desarrolladores de TIDAL, añada la URI de redirección mostrada bajo Conectar, introduzca ID y secreto, guarde y pulse Conectar."
       },
       "links": [
         {
@@ -96,7 +96,7 @@
     },
     {
       "key": "tidal_account",
-      "type": "account_link",
+      "type": "oauth2",
       "label": {
         "en": "TIDAL account",
         "fr": "Compte TIDAL",
@@ -104,10 +104,10 @@
         "es": "Cuenta TIDAL"
       },
       "description": {
-        "en": "Opens TIDAL to approve the access, then comes back by itself.",
-        "fr": "Ouvre TIDAL pour autoriser l'accès, puis revient automatiquement.",
-        "de": "Öffnet TIDAL zur Freigabe des Zugriffs und kehrt automatisch zurück.",
-        "es": "Abre TIDAL para autorizar el acceso y vuelve automáticamente."
+        "en": "Opens the TIDAL sign-in, then brings you back to Gladys.",
+        "fr": "Ouvre la connexion TIDAL, puis vous ramène dans Gladys.",
+        "de": "Öffnet die TIDAL-Anmeldung und bringt Sie dann zu Gladys zurück.",
+        "es": "Abre el inicio de sesión de TIDAL y luego le devuelve a Gladys."
       }
     }
   ],

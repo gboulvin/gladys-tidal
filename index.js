@@ -54,19 +54,33 @@ gladys.onMusicPlay(async (device, media, mode) => {
 gladys.onMusicQueueGet((device, options) => player.queuePage(options));
 gladys.onMusicQueuePlay((device, index) => player.playQueueItem(index));
 
-// --- Account link (TIDAL device authorization, `account_link` field) ---------
-// The user opens the returned URL and approves; we wait for it in the
-// background, then report the connection.
-gladys.onOAuthAuthorizeUrl(async () => {
-  const link = await client.startLink(config);
-  client
-    .waitForLink(config, link)
-    .then(async (linked) => {
-      await gladys.setConnectionStatus(linked, linked ? undefined : linkMessage.expired);
-      refreshWidgets(gladys);
-    })
-    .catch((err) => logger.error('TIDAL account link failed', err.message));
-  return link.url;
+// --- Account link (OAuth2 authorization code + PKCE, `oauth2` field) ---------
+// "Connect" opens the TIDAL sign-in; TIDAL sends the user back to Gladys,
+// which relays the code to onOAuthCallback.
+gladys.onOAuthAuthorizeUrl(async (key, redirectUri) => {
+  try {
+    const url = client.authorizeUrl(config, redirectUri);
+    // The user must declare this exact address in their TIDAL application.
+    logger.info(`TIDAL sign-in started (redirect URI: ${redirectUri})`);
+    return url;
+  } catch (err) {
+    logger.error(`TIDAL sign-in could not start: ${err.message}`);
+    throw err;
+  }
+});
+gladys.onOAuthCallback(async (key, params) => {
+  try {
+    await client.completeLink(config, params);
+  } catch (err) {
+    logger.error(`TIDAL sign-in failed: ${err.message}`);
+    await gladys.setConnectionStatus(false, linkMessage.expired).catch(() => {});
+    throw err;
+  }
+  logger.info('TIDAL account linked');
+  await gladys.setConnectionStatus(true).catch((err) => {
+    logger.warn(`Connection status not updated: ${err.message}`);
+  });
+  refreshWidgets(gladys);
 });
 
 // --- Manifest actions (Configuration screen buttons) -------------------------
