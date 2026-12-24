@@ -477,6 +477,87 @@ export class TidalClient {
     return track;
   }
 
+  // --- Playback feasibility probe --------------------------------------------
+  //
+  // Whether a speaker could play TIDAL streams depends on what TIDAL answers a
+  // third-party application: a refusal, an encrypted stream, or a playable
+  // HLS playlist. The probe asks for one track's manifest with the user token
+  // and with an application (client credentials) token, then reads the HLS
+  // playlist. It reports codes and formats only: never a URL (they are
+  // signed) nor a token.
+
+  async probeStream(config, trackId) {
+    // Each probe reports its own failure (network, timeout) instead of
+    // failing the whole diagnostic.
+    const attempt = async (auth, getToken) => {
+      try {
+        return { auth, ...(await this.#probeManifest(await getToken(), trackId, config)) };
+      } catch (err) {
+        return { auth, error: err.message };
+      }
+    };
+    return [
+      await attempt('user', () => this.#accessToken(config)),
+      await attempt('client', async () => {
+        const { status, body } = await this.#token(config, { grant_type: 'client_credentials' });
+        if (status !== 200 || !body.access_token) {
+          throw new Error(`token refused (HTTP ${status}${detail(body)})`);
+        }
+        return body.access_token;
+      }),
+    ];
+  }
+
+  async #probeManifest(token, trackId, config) {
+    const params = new URLSearchParams({
+      manifestType: 'HLS',
+      uriScheme: 'HTTPS',
+      usage: 'PLAYBACK',
+      adaptive: 'false',
+      countryCode: config.country_code,
+    });
+    for (const format of ['AACLC', 'HEAACV1']) params.append('formats', format);
+    const response = await this.fetch(
+      `${API_URL}/trackManifests/${encodeURIComponent(trackId)}?${params}`,
+      {
+        headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.api+json' },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      },
+    );
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = body.errors?.[0] ?? {};
+      return { status: response.status, code: error.code ?? null, detail: error.detail ?? null };
+    }
+    const attributes = body.data?.attributes ?? {};
+    const result = {
+      status: response.status,
+      presentation: attributes.trackPresentation ?? null,
+      previewReason: attributes.previewReason ?? null,
+      formats: attributes.formats ?? [],
+      drm: Boolean(attributes.drmData),
+      uriScheme: attributes.uri?.split(':')[0] ?? null,
+    };
+    if (result.uriScheme !== 'https') return result;
+    // The playlist tells whether the segments are encrypted (EXT-X-KEY).
+    try {
+      const playlist = await this.fetch(attributes.uri, {
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
+      const text = await playlist.text();
+      result.playlist = {
+        status: playlist.status,
+        hls: text.startsWith('#EXTM3U'),
+        keys: [...new Set([...text.matchAll(/#EXT-X-KEY:METHOD=([A-Z0-9-]+)/g)].map((m) => m[1]))],
+        variants: (text.match(/#EXT-X-STREAM-INF/g) ?? []).length,
+        segments: (text.match(/#EXTINF/g) ?? []).length,
+      };
+    } catch (err) {
+      result.playlist = { error: err.message };
+    }
+    return result;
+  }
+
   async search(config, query, type, limit) {
     const relationships = { track: 'tracks', album: 'albums', playlist: 'playlists' };
     const wanted =

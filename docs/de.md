@@ -17,13 +17,13 @@ Durchsuchen Sie Ihre TIDAL-Bibliothek und spielen Sie sie in Gladys ab.
 
 Schlägt die Anmeldung fehl, nennen die Protokolle der Integration den Grund, den TIDAL zurückgibt (meist eine Redirect-URI, die von der in der Anwendung eingetragenen abweicht).
 
-Zwei Schaltflächen helfen: **TIDAL-Verbindung testen** und **TIDAL-Konto trennen**. Die Tokens liegen nur im privaten Datenvolumen der Integration.
+Drei Schaltflächen helfen: **TIDAL-Verbindung testen**, **TIDAL-Stream testen** (fragt TIDAL nach dem Stream eines Titels und schreibt die Antwort in die Protokolle: so lässt sich klären, ob Lautsprecher TIDAL künftig abspielen könnten) und **TIDAL-Konto trennen**. Die Tokens liegen nur im privaten Datenvolumen der Integration.
 
 ## Verwendung
 
 Der Player **Tidal** erscheint unter den gefundenen Geräten. Fügen Sie ihn hinzu und öffnen Sie sein Musikpanel: Durchsuchen Sie **Meine Playlists**, **Lieblingsalben** und **Lieblingstitel**, suchen Sie im Katalog, spielen Sie ab, reihen Sie Titel ein („als Nächstes“ / „zur Warteschlange“) und springen Sie weiter.
 
-**Grenzen:** TIDAL bietet keine öffentliche API, um Audio auf einen Lautsprecher zu streamen, und der Container hat keinen Audioausgang. Der Player verwaltet die Warteschlange und die Wiedergabeuhr (der nächste Titel startet, wenn der aktuelle endet) und zeigt sie in Gladys an, erzeugt aber selbst keinen Ton.
+**Grenzen:** TIDAL bietet keine öffentliche API, um Audio auf einen Lautsprecher zu streamen, und der Container hat keinen Audioausgang. Der Player verwaltet die Warteschlange und die Wiedergabeuhr (der nächste Titel startet, wenn der aktuelle endet) und zeigt sie in Gladys an, erzeugt aber selbst keinen Ton. Er folgt auch nicht dem, was in den TIDAL-Apps (Telefon, Desktop, Webplayer) läuft: TIDAL gibt Drittanwendungen keinen Zugriff auf diese Wiedergabe. Starten Sie Titel im Musikbereich des Players in Gladys.
 
 ## Szenen und Dashboards
 
