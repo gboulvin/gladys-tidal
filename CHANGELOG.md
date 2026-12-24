@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-24
+
 ### Added
 
 - **Test TIDAL streaming** button: asks TIDAL for one track's stream and logs what it answers (refusal, DRM, format), to find out whether speakers could play TIDAL.
@@ -57,7 +59,8 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather example, scenes and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-tidal/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-tidal/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/gboulvin/gladys-tidal/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/gboulvin/gladys-tidal/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/gboulvin/gladys-tidal/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/gboulvin/gladys-tidal/releases/tag/v1.1.0
