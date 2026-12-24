@@ -123,6 +123,16 @@
       "timeout_seconds": 30
     },
     {
+      "key": "test_stream",
+      "label": {
+        "en": "Test TIDAL streaming",
+        "fr": "Tester le flux TIDAL",
+        "de": "TIDAL-Stream testen",
+        "es": "Probar el flujo de TIDAL"
+      },
+      "timeout_seconds": 45
+    },
+    {
       "key": "unlink_account",
       "label": {
         "en": "Unlink the TIDAL account",

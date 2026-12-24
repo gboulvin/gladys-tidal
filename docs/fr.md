@@ -17,13 +17,13 @@ Parcourez votre bibliothèque TIDAL et lancez-la depuis Gladys.
 
 Si la connexion échoue, les logs de l'intégration donnent la raison renvoyée par TIDAL (le plus souvent une adresse de redirection différente de celle déclarée dans l'application).
 
-Deux boutons aident : **Tester la connexion TIDAL** et **Délier le compte TIDAL**. Les jetons sont stockés uniquement dans le volume de données privé de l'intégration.
+Trois boutons aident : **Tester la connexion TIDAL**, **Tester le flux TIDAL** (demande à TIDAL le flux d'un titre et écrit sa réponse dans les logs : il indique si des enceintes pourraient un jour lire TIDAL) et **Délier le compte TIDAL**. Les jetons sont stockés uniquement dans le volume de données privé de l'intégration.
 
 ## Utilisation
 
 Le lecteur **Tidal** apparaît dans les appareils découverts. Ajoutez-le, puis ouvrez son panneau musique : parcourez **Mes playlists**, **Albums favoris** et **Titres favoris**, cherchez dans le catalogue, lancez, mettez en file (« lire ensuite » / « ajouter à la file ») et passez les titres.
 
-**Limites :** TIDAL ne propose pas d'API publique pour diffuser le son sur une enceinte, et le conteneur n'a pas de sortie audio. Le lecteur gère la file et l'horloge de lecture (le titre suivant démarre à la fin du précédent) et les affiche dans Gladys, mais ne produit pas de son lui-même.
+**Limites :** TIDAL ne propose pas d'API publique pour diffuser le son sur une enceinte, et le conteneur n'a pas de sortie audio. Le lecteur gère la file et l'horloge de lecture (le titre suivant démarre à la fin du précédent) et les affiche dans Gladys, mais ne produit pas de son lui-même. Il ne suit pas non plus ce qui joue dans les applications TIDAL (téléphone, ordinateur, lecteur web) : TIDAL ne donne pas accès à cette lecture aux applications tierces. Lancez les titres depuis le panneau musique du lecteur dans Gladys.
 
 ## Scènes et tableaux de bord
 

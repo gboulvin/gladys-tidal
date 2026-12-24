@@ -10,6 +10,14 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- **Test TIDAL streaming** button: asks TIDAL for one track's stream and logs what it answers (refusal, DRM, format), to find out whether speakers could play TIDAL.
+
+### Changed
+
+- The widget says where to start a track when the queue is empty, and the documentation explains that the player does not follow the TIDAL apps.
+
 ## [1.3.0] - 2026-12-24
 
 ### Security

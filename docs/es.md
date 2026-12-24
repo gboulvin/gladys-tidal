@@ -17,13 +17,13 @@ Explore su biblioteca TIDAL y reprodúzcala desde Gladys.
 
 Si el inicio de sesión falla, los registros de la integración indican el motivo devuelto por TIDAL (casi siempre una URI de redirección distinta de la declarada en la aplicación).
 
-Dos botones ayudan: **Probar la conexión con TIDAL** y **Desvincular la cuenta TIDAL**. Los tokens se guardan solo en el volumen de datos privado de la integración.
+Tres botones ayudan: **Probar la conexión con TIDAL**, **Probar el flujo de TIDAL** (pide a TIDAL el flujo de una pista y escribe su respuesta en los registros: indica si algún día los altavoces podrían reproducir TIDAL) y **Desvincular la cuenta TIDAL**. Los tokens se guardan solo en el volumen de datos privado de la integración.
 
 ## Uso
 
 El reproductor **Tidal** aparece entre los dispositivos descubiertos. Añádalo y abra su panel de música: explore **Mis listas**, **Álbumes favoritos** y **Canciones favoritas**, busque en el catálogo, reproduzca, ponga en cola («reproducir a continuación» / «añadir a la cola») y salte pistas.
 
-**Límites:** TIDAL no ofrece una API pública para enviar audio a un altavoz y el contenedor no tiene salida de sonido. El reproductor gestiona la cola y el reloj de reproducción (la siguiente pista empieza al terminar la actual) y los muestra en Gladys, pero no produce sonido por sí mismo.
+**Límites:** TIDAL no ofrece una API pública para enviar audio a un altavoz y el contenedor no tiene salida de sonido. El reproductor gestiona la cola y el reloj de reproducción (la siguiente pista empieza al terminar la actual) y los muestra en Gladys, pero no produce sonido por sí mismo. Tampoco sigue lo que suena en las aplicaciones de TIDAL (móvil, escritorio, reproductor web): TIDAL no da acceso a esa reproducción a las aplicaciones de terceros. Inicie las pistas desde el panel de música del reproductor en Gladys.
 
 ## Escenas y paneles
 

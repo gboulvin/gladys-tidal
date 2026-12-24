@@ -2,7 +2,10 @@
 // Account helpers: user-facing messages, the link start and the connection test.
 // -----------------------------------------------------------------------------
 
+import { createLogger } from '@gladysassistant/integration-sdk';
 import { refreshWidgets } from './widgets.js';
+
+const logger = createLogger({ name: 'account' });
 
 export const linkMessage = {
   notLinked: {
@@ -43,6 +46,30 @@ export const linkMessage = {
   },
 };
 
+export const streamMessage = {
+  noTrack: {
+    en: 'No TIDAL track found to test with.',
+    fr: 'Aucun titre TIDAL trouvé pour le test.',
+    de: 'Kein TIDAL-Titel für den Test gefunden.',
+    es: 'No se encontró ninguna pista de TIDAL para la prueba.',
+  },
+  done: {
+    en: 'Stream test done, details in the integration logs:',
+    fr: "Test du flux terminé, détails dans les logs de l'intégration :",
+    de: 'Stream-Test abgeschlossen, Details in den Integrationsprotokollen:',
+    es: 'Prueba del flujo terminada, detalles en los registros de la integración:',
+  },
+};
+
+/** One line per token kind: what TIDAL answered, in codes only. */
+function summarize(result) {
+  if (result.error) return `${result.auth}: ${result.error}`;
+  if (result.status !== 200)
+    return `${result.auth}: HTTP ${result.status} ${result.code ?? ''}`.trim();
+  const keys = result.playlist?.keys?.length ? result.playlist.keys.join('/') : 'none';
+  return `${result.auth}: ${result.presentation ?? '?'} ${result.formats.join('/')} drm=${result.drm} keys=${keys}`;
+}
+
 // Manifest `actions` (Configuration screen buttons), keyed like the manifest.
 export const ACTIONS = {
   // One authenticated catalog call.
@@ -54,6 +81,30 @@ export const ACTIONS = {
     } catch {
       return linkMessage.failed;
     }
+  },
+
+  // Can a speaker play TIDAL streams? Asks TIDAL for one track's stream and
+  // logs what it answers (see TidalClient.probeStream). Diagnostic only.
+  async test_stream({ client, config }) {
+    if (!(await client.isLinked())) return linkMessage.notLinked;
+    let trackId;
+    try {
+      const favorites = await client.favoriteTracks(config, { offset: 0, limit: 1 });
+      trackId = favorites.items[0]?.id;
+      if (!trackId) {
+        const found = await client.search(config, 'Daft Punk', 'track', 1);
+        trackId = found.track[0]?.id;
+      }
+    } catch {
+      return linkMessage.failed;
+    }
+    if (!trackId) return streamMessage.noTrack;
+    const results = await client.probeStream(config, trackId);
+    const report = results.map(summarize).join(' | ');
+    logger.info(`TIDAL stream test (track ${trackId}): ${JSON.stringify(results)}`);
+    return Object.fromEntries(
+      Object.entries(streamMessage.done).map(([lang, text]) => [lang, `${text} ${report}`]),
+    );
   },
 
   async unlink_account({ gladys, client, player }) {

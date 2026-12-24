@@ -28,6 +28,14 @@ const T = {
   pause: { en: 'Pause', fr: 'Pause', de: 'Pause', es: 'Pausa' },
   resume: { en: 'Resume', fr: 'Reprendre', de: 'Fortsetzen', es: 'Reanudar' },
   next: { en: 'Next', fr: 'Suivant', de: 'Weiter', es: 'Siguiente' },
+  // The player only follows what Gladys starts: say so when nothing is queued,
+  // or the idle widget looks broken (it does not mirror the TIDAL apps).
+  empty: {
+    en: 'Start a track from the Tidal player music panel in Gladys.',
+    fr: 'Lancez un titre depuis le panneau musique du lecteur Tidal dans Gladys.',
+    de: 'Starte einen Titel im Musikbereich des Tidal-Players in Gladys.',
+    es: 'Inicie una pista desde el panel de música del reproductor Tidal en Gladys.',
+  },
 };
 
 const STATE_TEXT = {
@@ -55,6 +63,8 @@ export const WIDGETS = {
             variant: 'caption',
           });
         }
+      } else {
+        components.push({ type: 'text', text: T.empty, variant: 'caption' });
       }
       components.push({
         type: 'status',

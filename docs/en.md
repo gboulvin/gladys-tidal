@@ -17,13 +17,13 @@ Browse your TIDAL library and play it from Gladys.
 
 If the sign-in fails, the integration logs give the reason TIDAL returned (most often a redirect URI that differs from the one declared in the application).
 
-Two buttons help you: **Test the TIDAL connection** and **Unlink the TIDAL account**. The tokens are stored in the integration's private data volume only.
+Three buttons help you: **Test the TIDAL connection**, **Test TIDAL streaming** (asks TIDAL for one track's stream and writes what it answers in the logs: it tells whether speakers could play TIDAL one day) and **Unlink the TIDAL account**. The tokens are stored in the integration's private data volume only.
 
 ## Usage
 
 The **Tidal** player appears in the discovered devices. Add it, then open its music panel: browse **My playlists**, **Favorite albums** and **Favorite tracks**, search the catalog, play, queue ("play next" / "add to queue") and skip tracks.
 
-**Limits:** TIDAL offers no public API to stream audio to a speaker, and the container has no sound output. The player keeps the queue and the playback clock (the next track starts when the current one ends) and shows them in Gladys, but it does not produce sound by itself.
+**Limits:** TIDAL offers no public API to stream audio to a speaker, and the container has no sound output. The player keeps the queue and the playback clock (the next track starts when the current one ends) and shows them in Gladys, but it does not produce sound by itself. It does not follow what plays in the TIDAL apps (phone, desktop, web player) either: TIDAL gives third-party applications no access to that playback. Start tracks from the player's music panel in Gladys.
 
 ## Scenes and dashboards
 
