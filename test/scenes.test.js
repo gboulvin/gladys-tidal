@@ -23,7 +23,7 @@ test('play_search plays the first match and returns the declared outputs', async
 
 test('play_search reports "not found" through its output, not an error', async () => {
   const { player } = await setup({
-    '/v1/search': async () => ({ ok: true, status: 200, json: async () => ({}) }),
+    '/v2/searchResults': async () => ({ ok: true, status: 200, json: async () => ({ data: [] }) }),
   });
   assert.deepEqual(await SCENE_ACTIONS.play_search(player, { fields: { query: 'zzz' } }), {
     found: false,

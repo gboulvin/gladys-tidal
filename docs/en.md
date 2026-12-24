@@ -11,8 +11,11 @@ Browse your TIDAL library and play it from Gladys.
 ## Configuration
 
 1. Create an application on the [TIDAL developer portal](https://developer.tidal.com) and copy its client ID and client secret.
-2. Open the **Configuration** tab of the integration, fill in **Client ID**, **Client secret** and your **Country code** (two letters, the catalog depends on it), then save.
-3. Click **Connect** next to **TIDAL account**: TIDAL opens, approve the access and come back. The status turns to connected.
+2. In the application settings, add the redirect URI Gladys shows under the **Connect** button of the integration (by default `https://my.gladysassistant.com/redirect/oauth`) and allow the scopes `user.read`, `collection.read`, `playlists.read` and `search.read`.
+3. Open the **Configuration** tab of the integration, fill in **Client ID**, **Client secret** and your **Country code** (two letters, the catalog depends on it), then save.
+4. Click **Connect** next to **TIDAL account**: the TIDAL sign-in opens, approve the access and TIDAL brings you back to Gladys. The status turns to connected.
+
+If the sign-in fails, the integration logs give the reason TIDAL returned (most often a redirect URI that differs from the one declared in the application).
 
 Two buttons help you: **Test the TIDAL connection** and **Unlink the TIDAL account**. The tokens are stored in the integration's private data volume only.
 

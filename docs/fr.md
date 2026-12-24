@@ -11,8 +11,11 @@ Parcourez votre bibliothèque TIDAL et lancez-la depuis Gladys.
 ## Configuration
 
 1. Créez une application sur le [portail développeur TIDAL](https://developer.tidal.com) et copiez son identifiant client et son secret client.
-2. Ouvrez l'onglet **Configuration** de l'intégration, renseignez **Identifiant client**, **Secret client** et votre **Code pays** (deux lettres, le catalogue en dépend), puis enregistrez.
-3. Cliquez sur **Connecter** à côté de **Compte TIDAL** : TIDAL s'ouvre, autorisez l'accès puis revenez. L'état passe à connecté.
+2. Dans les réglages de l'application, ajoutez l'adresse de redirection affichée par Gladys sous le bouton **Connecter** de l'intégration (par défaut `https://my.gladysassistant.com/redirect/oauth`) et autorisez les accès `user.read`, `collection.read`, `playlists.read` et `search.read`.
+3. Ouvrez l'onglet **Configuration** de l'intégration, renseignez **Identifiant client**, **Secret client** et votre **Code pays** (deux lettres, le catalogue en dépend), puis enregistrez.
+4. Cliquez sur **Connecter** à côté de **Compte TIDAL** : la connexion TIDAL s'ouvre, autorisez l'accès et TIDAL vous ramène dans Gladys. L'état passe à connecté.
+
+Si la connexion échoue, les logs de l'intégration donnent la raison renvoyée par TIDAL (le plus souvent une adresse de redirection différente de celle déclarée dans l'application).
 
 Deux boutons aident : **Tester la connexion TIDAL** et **Délier le compte TIDAL**. Les jetons sont stockés uniquement dans le volume de données privé de l'intégration.
 
