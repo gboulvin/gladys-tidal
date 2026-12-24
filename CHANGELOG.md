@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Security
+
+- Runtime dependency `ws` updated to 8.23.4 (GHSA-37g9-w4hg-h9qr: memory exhaustion through unbounded automatic pong replies).
+
 ### Changed
 
 - The TIDAL account is now linked through the TIDAL sign-in page (OAuth2 authorization code with PKCE): TIDAL reserves the device login used so far to its own applications, so "Connect" always failed with an application of the TIDAL developer portal. Add the redirect URI Gladys shows under the Connect button to your TIDAL application, then click Connect again.
